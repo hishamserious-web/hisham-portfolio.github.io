@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Hisham | Design & Code Portfolio</title>
+    <style>
+        /* Core System Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Navigation Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #4f46e5;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            margin-left: 24px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #4f46e5;
+        }
+
+        /* Hero Splash Showcase */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 70vh;
+            background: radial-gradient(circle at top right, #f0f3ff 0%, #ffffff 70%);
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -1.5px;
+            color: #0f172a;
+        }
+
+        .hero .highlight {
+            color: #4f46e5;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: #475569;
+            margin-bottom: 32px;
+            max-width: 650px;
+            font-weight: 400;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            background: #4f46e5;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(79, 70, 229, 0.4);
+        }
+
+        /* General Content Layout structure */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 48px;
+        }
+
+        /* About & Core Tracks */
+        .about {
+            background: #fff;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            color: #334155;
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #4f46e5;
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            margin-bottom: 12px;
+            color: #475569;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-card li::before {
+            content: "✓";
+            color: #4f46e5;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        /* Dynamic Visual Portfolio Architecture */
+        .category-container {
+            margin-bottom: 64px;
+        }
+
+        .category-banner {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 24px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .design-item {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .design-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .artwork-viewport {
+            width: 100%;
+            height: 400px;
+            background-color: #cbd5e1;
+            overflow: hidden;
+        }
+
+        .artwork-viewport img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .design-item:hover .artwork-viewport img {
+            transform: scale(1.04);
+        }
+
+        .item-details {
+            padding: 20px;
+        }
+
+        .item-details h4 {
+            font-size: 1.15rem;
+            color: #0f172a;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .item-details p {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Contact & Footer Architecture */
+        .contact-box {
+            background: #fff;
+            text-align: center;
+            padding: 60px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-box p {
+            font-size: 1.15rem;
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        .contact-box a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.4rem;
+            border-bottom: 2px dashed #4f46e5;
+            padding-bottom: 4px;
+            transition: color 0.2s;
+        }
+
+        .contact-box a:hover {
+            color: #4338ca;
+            border-color: #4338ca;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 32px 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">Muhammad Hisham</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Core Tracks</a>
+            <a href="#portfolio">Design Portfolio</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Creative Concept <span class="highlight">Designer</span></h1>
+        <p>Computer Science Student & Graphic Designer specializing in high-impact product layouts, typography manipulation, and brand advertisements.</p>
+        <a href="#portfolio" class="btn">View Creative Works</a>
+    </section>
+
+    <section id="about" style="background:#f1f5f9;">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">Blending computing logic with modern digital layouts.</p>
+        <div class="about">
+            <p>I am a Computer Science student with 3+ years of dedicated experience running and building visual systems under the brand execution track <strong>@HIVORO</strong>. I create fast digital assets, product promotions, and commercial ad layouts emphasizing composition structure, color mapping, and clean marketing typography.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Core Capability Tracks</h2>
+        <p class="section-subtitle">Proficiencies engineered across engineering and artistic disciplines.</p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Computer Science</h3>
+                <ul>
+                    <li>Web Interface Structuring (HTML5 & CSS3 Architecture)</li>
+                    <li>Software Engineering Fundamentals & Project Logic</li>
+                    <li>Responsive UI Layouts & Scripting Integration</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Commercial Art & Design</h3>
+                <ul>
+                    <li>Advanced Photo Manipulation & Object Masking</li>
+                    <li>Symmetric Poster Frameworks & Composition Balance</li>
+                    <li>Typography Hierarchy, Light Tracking & Atmospheric Shadows</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" style="background: #f8fafc;">
+        <h2 class="section-title">Graphic Design Portfolio</h2>
+        <p class="section-subtitle">A collection of custom commercial posters, editorial layouts, and product designs.</p>
+
+        <div class="category-container">
+            <div class="category-banner">🍔 Food & Beverage Campaigns</div>
+            <div class="portfolio-grid">
+                
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="PIZZA 2.png" alt="Cheezious Pizza ad design"></div>
+                    <div class="item-details">
+                        <h4>Cheezious Campaign</h4>
+                        <p>Glitch styling typography combined with dynamic asymmetric geometric splitting.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="PIZZA 3.png" alt="Taste the Magic layout"></div>
+                    <div class="item-details">
+                        <h4>Taste the Magic Editorial</h4>
+                        <p>Line-art architectural backdrops overlaying a central product presentation.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="PIZZA 4.png" alt="14th Street multi-grid design"></div>
+                    <div class="item-details">
+                        <h4>14th Street Multi-Grid</h4>
+                        <p>Complex dual-product framing balanced over rich tracking typography.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="PIZZA 5.png" alt="Hot and Delicious Neon design"></div>
+                    <div class="item-details">
+                        <h4>Hot & Delicious Poster</h4>
+                        <p>High-contrast neon green accenting tailored for targeted social media marketing.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@h.png" alt="Fresh Raspberry ad"></div>
+                    <div class="item-details">
+                        <h4>Raspberry Fluid Flow</h4>
+                        <p>Complex splash rendering and crisp water-droplet texturing for soft drinks.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="ty.png" alt="Pop of Strawberry Soda ad"></div>
+                    <div class="item-details">
+                        <h4>Pop of Strawberry</h4>
+                        <p>Bold asymmetric text layers paired with deep, hyper-realistic depth vectors.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="RT 1.png" alt="Fuel Your Body Right layout"></div>
+                    <div class="item-details">
+                        <h4>Fuel Your Body Layout</h4>
+                        <p>Geometric clean split formatting emphasizing fresh food colors and elegant life-branding.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="category-container">
+            <div class="category-banner">✨ Luxury Timepieces & Cosmetics</div>
+            <div class="portfolio-grid">
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="12.png" alt="Legacy of Time watch presentation"></div>
+                    <div class="item-details">
+                        <h4>Legacy of Time Chronicle</h4>
+                        <p>Elegant high-end editorial featuring dark ambient styling and classic serif pairing.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="14.png" alt="Legacy Hour watch poster"></div>
+                    <div class="item-details">
+                        <h4>Legacy Hour Digital Ad</h4>
+                        <p>Massive condensed text tracking scales directly behind the core object layer.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 10.png" alt="Classic Edge display"></div>
+                    <div class="item-details">
+                        <h4>Classic Edge Timepiece</h4>
+                        <p>Clean studio-style product alignment relying on crisp directional shadows.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 4.png" alt="Leave Your Mark design"></div>
+                    <div class="item-details">
+                        <h4>Leave Your Mark Perfume</h4>
+                        <p>Symmetric product positioning utilizing clean, balanced grayscale values.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 5.png" alt="Luxury Perfume display"></div>
+                    <div class="item-details">
+                        <h4>Gold Luxury Scent Showcase</h4>
+                        <p>3D studio scene styling featuring liquid metallic gold ripples and a stone podium.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 6.png" alt="Timeless Elegance Spray"></div>
+                    <div class="item-details">
+                        <h4>Timeless Elegance Frame</h4>
+                        <p>Clean backdrop composition emphasizing modern glass reflections and script fonts.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 9.png" alt="Face Cream SPF 50 ad"></div>
+                    <div class="item-details">
+                        <h4>Face Cream SPF 50 Product Ad</h4>
+                        <p>Organic rock structures interacting with realistic cast palm leaf silhouettes.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="category-container">
+            <div class="category-banner">👟 Fashion, Footwear & Accessories</div>
+            <div class="portfolio-grid">
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 2.png" alt="New Arrival Running Shoes"></div>
+                    <div class="item-details">
+                        <h4>New Arrival Running Track</h4>
+                        <p>Pastel gradient palette paired with abstract geometric floating vector shapes.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 3.png" alt="Men's Shoes layout"></div>
+                    <div class="item-details">
+                        <h4>Men's Premium Brogues Poster</h4>
+                        <p>Warm monochromatic sepia tone design focusing on leather texturing and structure.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 8.png" alt="The First Hoodie Collection"></div>
+                    <div class="item-details">
+                        <h4>The Hoodie Collection Ad</h4>
+                        <p>High-end clothing editorial incorporating framing borders and orange accent colors.</p>
+                    </div>
+                </div>
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="@HIVORO 7.png" alt="Classy Glasses showcase"></div>
+                    <div class="item-details">
+                        <h4>Classy Glasses Concept</h4>
+                        <p>Vibrant, unified green color-blocking tailored for impactful billboard displays.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="category-container" style="margin-bottom:0;">
+            <div class="category-banner">🎙️ Audio & Entertainment Media</div>
+            <div class="portfolio-grid">
+
+                <div class="design-item">
+                    <div class="artwork-viewport"><img src="as.png" alt="Behind the Story podcast layout"></div>
+                    <div class="item-details">
+                        <h4>Behind the Story Podcast Cover</h4>
+                        <p>Bold textual layout emphasizing subject framing over flat minimalist backgrounds.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Let's discuss design directions or web development frameworks.</p>
+        <div class="contact-box">
+            <p>Open for full-time professional opportunities, creative design projects, and collaboration tracks.</p>
+            <a href="mailto:hisham.muzammil911@gmail.com">hisham.muzammil911@gmail.com</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Muhammad Hisham | Brand Identity System @HIVORO. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
